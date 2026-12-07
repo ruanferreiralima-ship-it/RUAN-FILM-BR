@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUAN FILM - Galeria</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .video-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+        .video-gallery-card {
+            display: block;
+            overflow: hidden;
+            color: inherit;
+            text-decoration: none;
+            border-radius: 12px;
+            background: var(--card-bg, rgba(128, 128, 128, 0.08));
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .video-gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .16);
+        }
+        .video-gallery-thumbnail {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #111;
+        }
+        .video-gallery-thumbnail img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .video-play-icon {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 58px;
+            background: rgba(0, 0, 0, .18);
+            transition: background .2s ease;
+        }
+        .video-gallery-card:hover .video-play-icon {
+            background: rgba(0, 0, 0, .38);
+        }
+        .video-gallery-card h3,
+        .video-gallery-card p {
+            margin: 12px 16px;
+        }
+        .video-gallery-card p {
+            margin-top: -4px;
+            margin-bottom: 16px;
+            opacity: .78;
+        }
+    </style>
+
+</head>
+<body>
+    <input type="checkbox" id="theme-toggle" class="css-control">
+    <input type="radio" name="font-size" id="font-size-1" class="css-control">
+    <input type="radio" name="font-size" id="font-size-2" class="css-control">
+    <input type="radio" name="font-size" id="font-size-3" class="css-control">
+    <input type="radio" name="font-size" id="font-size-4" class="css-control" checked>
+    <input type="radio" name="font-size" id="font-size-5" class="css-control">
+    <input type="radio" name="font-size" id="font-size-6" class="css-control">
+    <input type="radio" name="font-size" id="font-size-7" class="css-control">
+    <input type="checkbox" id="menu-toggle" class="css-control">
+
+    <header>
+        <div class="accessibility-bar">
+            <div class="accessibility-info">
+                <span><i class="fa-solid fa-phone gold-text"></i>(21) 9 7066-2286</span>
+                <span class="desktop-only"><i class="fa-brands fa-instagram gold-text"></i>@ruan.film</span>
+                <span class="desktop-large-only"><i class="fa-solid fa-location-dot gold-text"></i>Atendimento no Rio de Janeiro</span>
+            </div>
+            <div class="accessibility-controls">
+                <label for="theme-toggle" class="access-btn theme-button" aria-label="Alternar tema claro/escuro">
+                    <i class="fa-solid fa-sun theme-icon-light"></i>
+                    <i class="fa-solid fa-moon theme-icon-dark"></i>
+                </label>
+                <div class="font-controls">
+                    <label for="font-size-3" class="access-btn">A-</label>
+                    <label for="font-size-4" class="access-btn">A</label>
+                    <label for="font-size-5" class="access-btn">A+</label>
+                </div>
+            </div>
+        </div>
+
+        <nav class="app-navbar">
+            <div class="navbar-container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="img/logo/ruaninsulfilmlogo.png" alt="Ruan Film" class="brand-image">
+                </a>
+
+                <label for="menu-toggle" class="navbar-toggler">
+                    <i class="fa-solid fa-bars"></i>
+                </label>
+
+                <div class="navbar-menu">
+                    <ul class="navbar-nav">
+                        <li><a href="index.html" class="nav-link-custom "><i class="fa-solid fa-house"></i>Home</a></li>
+                        <li class="nav-item dropdown">
+                            <a href="insulfilm.html" class="nav-link-custom " aria-haspopup="true">
+                                <i class="fa-solid fa-plug"></i>
+                                Insulfilm
+                                <i class="fa-solid fa-chevron-down dropdown-chevron"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li><a href="insulfilm.html#residencial">Residencial</a></li>
+                                <li><a href="insulfilm.html#automotivo">Automotivo</a></li>
+                                <li><a href="insulfilm.html#seguranca">Para Segurança</a></li>
+                                <li><a href="insulfilm.html#comercial">Comercial</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a href="outros-servicos.html" class="nav-link-custom " aria-haspopup="true">
+                                <i class="fa-solid fa-shield-cat"></i>
+                                Outros Serviços
+                                <i class="fa-solid fa-chevron-down dropdown-chevron"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li><a href="outros-servicos.html#ppf">PPF (Paint Protection Film)</a></li>
+                                <li><a href="outros-servicos.html#envelopamento">Envelopamento Veicular</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="galeria.html" class="nav-link-custom active"><i class="fa-solid fa-sun"></i>Galeria</a></li>
+                        <li><a href="contato.html" class="nav-link-custom "><i class="fa-solid fa-envelope"></i>Contato</a></li>
+                    </ul>
+                    <div class="navbar-actions">
+                        <a href="login.html" class="btn-gold">Login / Cadastro</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="inner-main">
+        <section class="inner-hero">
+            <h1>Galeria</h1>
+            <p>Confira alguns dos trabalhos realizados pela RUAN FILM. Clique em um vídeo para assistir diretamente no YouTube.</p>
+        </section>
+
+        <section class="page-section" id="galeria-projetos">
+            <h2>Vídeos de Serviços</h2>
+            <div class="video-gallery">
+                <a class="video-gallery-card"
+                   href="https://youtube.com/shorts/wO9JgSULLxM?feature=share"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="Assistir vídeo de aplicação de insulfilm no YouTube">
+                    <div class="video-gallery-thumbnail">
+                        <img src="https://img.youtube.com/vi/wO9JgSULLxM/hqdefault.jpg"
+                             alt="Vídeo de aplicação de insulfilm">
+                        <span class="video-play-icon" aria-hidden="true"><i class="fa-brands fa-youtube"></i></span>
+                    </div>
+                    <h3>Aplicação de Insulfilm</h3>
+                    <p>Assista ao vídeo no YouTube</p>
+                </a>
+
+                <a class="video-gallery-card"
+                   href="https://www.youtube.com/watch?v=LKJraE_Bf8A"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="Assistir vídeo de serviço da RUAN FILM no YouTube">
+                    <div class="video-gallery-thumbnail">
+                        <img src="https://img.youtube.com/vi/LKJraE_Bf8A/hqdefault.jpg"
+                             alt="Vídeo de serviço da RUAN FILM">
+                        <span class="video-play-icon" aria-hidden="true"><i class="fa-brands fa-youtube"></i></span>
+                    </div>
+                    <h3>Trabalho Realizado</h3>
+                    <p>Assista ao vídeo no YouTube</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>RUAN FILM</h3>
+                <p>Proteção, Privacidade e Economia</p>
+            </div>
+            <div class="footer-social">
+                <a href="https://wa.me/5521970662286" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/ruan.film23/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="contato.html" aria-label="E-mail"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+            <div class="footer-copy"><span>© 2026 RUAN FILM - Rio de Janeiro</span></div>
+        </div>
+    </footer>
+    <script src="global.js"></script>
+</body>
+</html>
